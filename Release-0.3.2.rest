@@ -1,3 +1,6 @@
+Changes from 0.3.1 to 0.3.2
+===========================
+
 - New `vm` parameter for `eval()` that allows to choose a 'python' or
   'numexpr' virtual machine during operations.  If numexpr is not
   detected, the default will be 'python'.
