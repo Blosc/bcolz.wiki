@@ -24,6 +24,10 @@ more generally in a short future, when carray will be able to take
 advantage of newer CPUs integrating more cores and wider vector units
 (256 bit and more).
 
+See https://github.com/FrancescAlted/carray/wiki/query-compress for an
+example of how `carray` can perform complex queries on you datasets in an
+easy, yet powerful way.
+
 Resources
 ---------
 
