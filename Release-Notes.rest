@@ -1,9 +1,9 @@
-========================
-Release notes for carray
-========================
+=======================
+Release notes for bcolz
+=======================
 
 :Author: Francesc Alted
-:Contact: francesc@continuum.com
+:Contact: francesc@blosc.org
 
 
 Changes from 0.5 to 0.5.1
