@@ -1,5 +1,5 @@
-About query and compression speeds of carray objects
-====================================================
+About query and compression speeds of bcolz objects
+===================================================
 
 The problem
 -----------
@@ -20,14 +20,14 @@ There were many replies to the question, but I think one of the most optimal in 
   >>> %timeit np.where(x>=100)[0][-1]
   10 loops, best of 3: 186 ms per loop
 
-Putting carray at work
-----------------------
+Putting bcolz at work
+---------------------
 
-After looking at this I thought that carray could this quite efficiently too.  After thinking a bit, one of the best ways that I came with for solving this problem was::
+After looking at this I thought that bcolz could this quite efficiently too.  After thinking a bit, one of the best ways that I came with for solving this problem was::
 
-  >>> [r for r in ca.eval("x>=100").wheretrue()][-1]
+  >>> [r for r in bcolz.eval("x>=100").wheretrue()][-1]
   9999991
-  >>> timeit [r for r in ca.eval("x>=100").wheretrue()][-1]
+  >>> timeit [r for r in bcolz.eval("x>=100").wheretrue()][-1]
   1 loops, best of 3: 313 ms per loop
 
 But, as it can be seen, it is somewhat slower than Numpy's way.  Then, I thought that the `skip` parameter of `wheretrue` iterator could be used to accelerate the query::
@@ -52,11 +52,11 @@ But then I wondered about the main bottleneck of the process and came to the con
   >>> timeit np.where(x>=500)[0][-1]
   10 loops, best of 3: 154 ms per loop
 
-Okay, approximately the same time than before (but a bit faster, probably because there are much less positives now).  Now, using carray weaponry::
+Okay, approximately the same time than before (but a bit faster, probably because there are much less positives now).  Now, back to using bcolz weaponry::
 
-  >>> [r for r in ca.eval("x>=500",cparams=ca.cparams(0)).wheretrue()][-1]
+  >>> [r for r in bcolz.eval("x>=500",cparams=ca.cparams(0)).wheretrue()][-1]
   9977747
-  >>> timeit [r for r in ca.eval("x>=500",cparams=ca.cparams(0)).wheretrue()][-1]
+  >>> timeit [r for r in bcolz.eval("x>=500",cparams=ca.cparams(0)).wheretrue()][-1]
   100 loops, best of 3: 17.2 ms per loop
 
 As predicted, that's almost 9x times faster than NumPy.  Let's see how much speed is being lost by using compression::
@@ -69,6 +69,6 @@ Okay, for compression level 5 (default), the degradation in performance is barel
 About hardware and software
 ---------------------------
 
-The machine used for this benchmark had 2-CPU with 4 cores each.  Only 4 threads were used for carray (choosing more lead to worse results, because of contention problems).
+The machine used for this benchmark had 2-CPU with 4 cores each.  Only 4 threads were used for bcolz (choosing more lead to worse results, because of contention problems).
 
-The operating system was a Linux 2.6.32, with SMP support.  Compiler was GCC 4.4.5.  NumPy version was 1.5.0 and carray was 0.4.0.
+The operating system was a Linux 2.6.32, with SMP support.  Compiler was GCC 4.4.5.  NumPy version was 1.5.0 and bcolz was 0.4.0.
