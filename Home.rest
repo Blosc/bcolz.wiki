@@ -1,7 +1,7 @@
-carray: A chunked data container that can be compressed in-memory
-=================================================================
+bcolz: A columnar and compressed data container
+===============================================
 
-`carray` is a Python package that provides chunked containers for numerical data.
+`bcolz` is a Python package that provides chunked containers for numerical data.
 Chunking allows for efficient enlarging/shrinking of data container.
 In addition, it can also be compressed for reducing memory needs.  The compression process
 is carried out internally by Blosc, a high-performance compressor that is optimized for binary data.
@@ -16,38 +16,19 @@ the most common bottleneck in many computational scenarios, and CPUs
 spend most of its time waiting for data, and having data compressed in
 memory can reduce the stress of the memory subsystem.
 
-In other words, the ultimate goal for carray is not only reducing the
-memory needs of large arrays, but also making carray operations to go
+In other words, the ultimate goal for bcolz is not only reducing the
+memory needs of large arrays, but also making bcolz objects to make operations
 faster than using a traditional ndarray object from NumPy.  That is
 already the case for some special cases now (2011), but will happen
-more generally in a short future, when carray will be able to take
+more generally in a short future, when bcolz will be able to take
 advantage of newer CPUs integrating more cores and wider vector units
 (256 bit and more).
 
-See https://github.com/FrancescAlted/carray/wiki/query-compress for an
-example of how `carray` can perform complex queries on you datasets in an
+See https://github.com/Blosc/bcolz/wiki/Query-Compress for an
+example of how `bcolz` can perform complex queries on you datasets in an
 easy, yet powerful way.
-
-Resources
----------
-
-Visit the main carray site repository at:
-http://github.com/FrancescAlted/carray
-
-You can download a source package from:
-http://carray.pytables.org/download
-
-Manual:
-http://carray.pytables.org/docs/manual
-
-Home of Blosc compressor:
-http://blosc.pytables.org
-
-User's mail list:
-carray@googlegroups.com
-http://groups.google.com/group/carray
 
 License
 -------
 
-carray is distributed under the provisions of the 3-clause BSD license.  Please see CARRAY.txt in LICENSES/ directory of the sources.
+bcolz is distributed under the provisions of the 3-clause BSD license.  Please see BCOLZ.txt in LICENSES/ directory of the sources.
