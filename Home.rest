@@ -27,7 +27,7 @@ more generally in a short future, when bcolz will be able to take
 advantage of newer CPUs integrating more cores and wider vector units
 (256 bit and more).
 
-See https://github.com/Blosc/bcolz/wiki/Query-Compress for an
+See https://github.com/Blosc/bcolz/wiki/Query-Speed-and-Compression for an
 example of how `bcolz` can perform complex queries on you datasets in an
 easy, yet powerful way.
 
