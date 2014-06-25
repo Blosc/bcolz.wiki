@@ -1,10 +1,13 @@
 bcolz: A columnar and compressed data container
 ===============================================
 
-`bcolz` is a Python package that provides chunked containers for numerical data.
-Chunking allows for efficient enlarging/shrinking of data container.
-In addition, it can also be compressed for reducing memory needs.  The compression process
-is carried out internally by Blosc, a high-performance compressor that is optimized for binary data.
+`bcolz` provides columnar and compressed data containers.  Column
+storage allows for efficiently querying tables with a large number of
+columns.  It also allows for cheap addition and removal of column.  In
+addition, bcolz objects are compressed by default for reducing
+memory/disk I/O needs.  The compression process is carried out
+internally by Blosc, a high-performance compressor that is optimized
+for binary data.
 
 Rational
 --------
@@ -31,4 +34,5 @@ easy, yet powerful way.
 License
 -------
 
-bcolz is distributed under the provisions of the 3-clause BSD license.  Please see BCOLZ.txt in LICENSES/ directory of the sources.
+bcolz is distributed under the provisions of the 3-clause BSD license.  Please
+see BCOLZ.txt in LICENSES/ directory of the sources.
