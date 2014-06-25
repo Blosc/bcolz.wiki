@@ -1,5 +1,5 @@
 ======================================
-RFC for a persistence layer for carray
+RFC for a persistence layer for bcolz
 ======================================
 
 :Author: Francesc Alted
