@@ -6,6 +6,7 @@ RFC for a persistence layer for bcolz
 :Contact: francesc@blosc.org
 :Version: 0.1 (August 19, 2012)
 
+*NOTE:* There is already a consolidated version of the format for bcolz 1.x series at: https://github.com/Blosc/bcolz/blob/master/DISK_FORMAT_v1.rst
 
 The original carray container (up to version 0.4) consisted on
 basically a list of compressed in-memory blocks.  This document
